@@ -420,4 +420,3 @@ hr { display: none; }
     /* GRID: один трек — колонки складываются в столбик */
     .hero { grid-template-columns: 1fr; padding-top: 48px; }
     .visual-placeholder { min-height: 320px; }
-    .
