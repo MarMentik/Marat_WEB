@@ -1,0 +1,17 @@
+cd ~/Desktop/веб/web-technologies-2024   # твоя рабочая папка
+git status                 # что изменено
+git branch                 # локальные ветки, звёздочка = текущая
+git branch -a              # + удалённые
+
+git switch -c lesson5      # создать ветку и переключиться (если ещё нет)
+git switch lesson5         # просто переключиться на существующую
+git switch lesson4         # вернуться к 4-й лабе
+git switch lesson10        # к 10-й
+
+git add .                  # подготовить все изменения
+git commit -m "Практика 5: адаптив, 3 брейкпоинта, правки подвала"
+git push -u origin lesson5 # первый пуш ветки (-u запоминает связь)
+git push                   # дальше просто push
+
+git remote -v              # проверить, что origin = MarMentik/Marat_WEB
+git pull                   # подтянуть изменения, если правил через сайт GitHub
