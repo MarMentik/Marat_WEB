@@ -89,6 +89,7 @@ body {
     background: var(--bg-hero);
     margin-top: -62px;
     padding-top: 62px;
+    overflow: hidden;
 }
 
 .band-cycle { background: var(--bg-white); }
