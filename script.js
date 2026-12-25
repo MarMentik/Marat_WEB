@@ -85,12 +85,15 @@ function init() {
         this.data = data;
 
         this.init = function () {
-            const parents = this.el.querySelectorAll('[data-parent]')
+            this.render()
 
-            parents.forEach(parent => {
-                const open = parent.querySelector('[data-open]')
-
-                open.addEventListener('click', () => this.toggleItems(parent) )
+            // один обработчик на весь контейнер: клик по стрелке всплывает сюда
+            this.el.addEventListener('click', (event) => {
+                const arrow = event.target.closest('[data-open]')
+                if (!arrow || !this.el.contains(arrow)) {
+                    return
+                }
+                this.toggleItems(arrow.closest('[data-parent]'))
             })
         }
 
@@ -99,15 +102,32 @@ function init() {
         }
 
         this.renderParent = function (data) {
-            //проверка всех элементов на hasChildren
-            //если hasChildren, то запускаем renderParent
-            //если !hasChildren, то запускаем renderChildren
-            //возвращает рендер родительского элемента
+            // рекурсия: у вложенных папок снова renderParent, у листьев renderChildren
+            const inner = data.items.map((item) => {
+                return item.hasChildren
+                    ? this.renderParent(item)
+                    : this.renderChildren(item)
+            }).join('')
 
+            return `
+            <div class="list-item" data-parent>
+                <div class="list-item__inner">
+                    <img class="list-item__arrow" src="img/chevron-down.png" alt="chevron-down" data-open>
+                    <img class="list-item__folder" src="img/folder.png" alt="folder">
+                    <span>${data.name}</span>
+                </div>
+                <div class="list-item__items">${inner}</div>
+            </div>`
         }
 
         this.renderChildren = function (data) {
-            //вовзращает рендер элемента без вложенности
+            return `
+            <div class="list-item">
+                <div class="list-item__inner">
+                    <img class="list-item__folder" src="img/folder.png" alt="folder">
+                    <span>${data.name}</span>
+                </div>
+            </div>`
         }
 
         this.toggleItems = function (parent) {
